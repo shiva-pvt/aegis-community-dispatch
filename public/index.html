@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis Community Dispatch — Mutual-Aid Command Center</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">OPEN-SOURCE CIVIC INFRASTRUCTURE</span>
+      <h1>Aegis Community Dispatch</h1>
+    </div>
+    <div id="health-pill" class="pill pill-ok">LIVE SYSTEM</div>
+  </header>
+
+  <main class="container">
+    <section id="metrics-grid" class="metrics-grid" aria-label="Operational metrics"></section>
+
+    <section class="layout-two">
+      <div class="panel">
+        <h2>Log Community Incident</h2>
+        <form id="incident-form" class="form-grid">
+          <label>Title <input name="title" required placeholder="e.g., Flooded Clinic Generator Needed" /></label>
+          <label>Category
+            <select name="category">
+              <option value="medical">Medical</option>
+              <option value="power">Power</option>
+              <option value="water">Water</option>
+              <option value="food">Food</option>
+              <option value="rescue">Rescue</option>
+            </select>
+          </label>
+          <label>Severity
+            <select name="severity">
+              <option value="CRITICAL">CRITICAL (10m SLA)</option>
+              <option value="HIGH">HIGH (25m SLA)</option>
+              <option value="MEDIUM" selected>MEDIUM (60m SLA)</option>
+              <option value="LOW">LOW (180m SLA)</option>
+            </select>
+          </label>
+          <label>People Affected <input name="affectedPeople" type="number" min="1" value="5" required /></label>
+          <label>Latitude <input name="lat" type="number" step="0.0001" value="17.3900" required /></label>
+          <label>Longitude <input name="lon" type="number" step="0.0001" value="78.4820" required /></label>
+          <button type="submit" class="btn-primary">Submit to Priority Queue</button>
+        </form>
+        <p id="form-feedback" class="feedback" role="status"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Community Shelters &amp; Responders</h2>
+        <div id="resources-list" class="stack"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Prioritized Incident Queue</h2>
+      <div id="incident-list" class="stack"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Immutable Dispatch Audit Trail</h2>
+      <ul id="audit-list" class="audit-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

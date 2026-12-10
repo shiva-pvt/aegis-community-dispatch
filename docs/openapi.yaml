@@ -1,0 +1,38 @@
+openapi: 3.1.0
+info:
+  title: Aegis Community Dispatch API
+  version: 1.0.0
+  description: Open-source mutual-aid incident triage, responder routing, and shelter allocation API.
+paths:
+  /api/health:
+    get:
+      summary: Service health check
+      responses:
+        "200":
+          description: Service operational
+  /api/state:
+    get:
+      summary: Current dispatch snapshot
+      responses:
+        "200":
+          description: Metrics, prioritized incidents, responders, shelters, and audit log
+  /api/incidents:
+    post:
+      summary: Log a new community incident
+      responses:
+        "201":
+          description: Created incident with priority score
+  /api/incidents/{id}/dispatch:
+    post:
+      summary: Match and dispatch nearest capable responder
+      responses:
+        "200":
+          description: Responder dispatched
+        "409":
+          description: No available capable responder
+  /api/shelters/allocate:
+    post:
+      summary: Allocate evacuees to nearest shelter with capacity
+      responses:
+        "200":
+          description: Shelter beds allocated

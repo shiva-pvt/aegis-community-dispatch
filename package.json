@@ -1,0 +1,23 @@
+{
+  "name": "aegis-community-dispatch",
+  "version": "1.0.0",
+  "description": "Resilient open-source community emergency & mutual-aid dispatch platform with priority triage, Haversine responder routing, and live Command Center UI.",
+  "type": "module",
+  "main": "src/dispatchEngine.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "civic-tech",
+    "disaster-response",
+    "mutual-aid",
+    "dispatch",
+    "open-source"
+  ],
+  "author": "Gnana Shiva (@shiva-pvt)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
