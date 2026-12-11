@@ -321,4 +321,21 @@ export class CommunityDispatchEngine {
       auditLog: this.auditLog.slice(0, 25),
     };
   }
+
+  /**
+   * Exports prioritized incidents as RFC-4180 CSV for field relief spreadsheets.
+   */
+  exportIncidentsCsv() {
+    const escapeCsv = (val) => {
+      const str = String(val ?? "");
+      return /[",\r\n]/.test(str) ? `"${str.replaceAll('"', '""')}"` : str;
+    };
+    const header = ["id", "title", "category", "severity", "priorityScore", "status", "affectedPeople", "assignedResponderId", "createdAt"];
+    const rows = this.getPrioritizedQueue().map((inc) =>
+      [inc.id, inc.title, inc.category, inc.severity, inc.priorityScore, inc.status, inc.affectedPeople, inc.assignedResponderId || "", inc.createdAt]
+        .map(escapeCsv)
+        .join(",")
+    );
+    return [header.join(","), ...rows].join("\n");
+  }
 }

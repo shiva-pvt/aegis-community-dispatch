@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Aegis Community Dispatch API
-  version: 1.0.0
+  version: 1.1.0
   description: Open-source mutual-aid incident triage, responder routing, and shelter allocation API.
 paths:
   /api/health:
@@ -16,6 +16,12 @@ paths:
       responses:
         "200":
           description: Metrics, prioritized incidents, responders, shelters, and audit log
+  /api/incidents/export.csv:
+    get:
+      summary: Export prioritized incidents as RFC-4180 CSV
+      responses:
+        "200":
+          description: CSV file download for relief coordination teams
   /api/incidents:
     post:
       summary: Log a new community incident

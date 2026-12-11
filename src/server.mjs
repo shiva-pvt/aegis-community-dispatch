@@ -42,6 +42,13 @@ export function createDispatchServer({ engine = new CommunityDispatchEngine({ se
       if (req.method === "GET" && pathname === "/api/metrics") {
         return sendJson(res, 200, engine.getMetrics());
       }
+      if (req.method === "GET" && pathname === "/api/incidents/export.csv") {
+        res.writeHead(200, {
+          "Content-Type": "text/csv; charset=utf-8",
+          "Content-Disposition": "attachment; filename=\"aegis-incidents.csv\"",
+        });
+        return res.end(engine.exportIncidentsCsv());
+      }
       if (req.method === "POST" && pathname === "/api/incidents") {
         const body = await readJsonBody(req);
         const incident = engine.createIncident(body);

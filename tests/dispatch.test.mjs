@@ -86,6 +86,12 @@ test("HTTP server serves API state and dispatches incidents end-to-end", async (
       method: "POST",
     }).then((r) => r.json());
     assert.equal(dispatched.dispatched, true);
+
+    const csvRes = await fetch(`${base}/api/incidents/export.csv`);
+    assert.equal(csvRes.status, 200);
+    const csvText = await csvRes.text();
+    assert.match(csvText, /^id,title,category,severity,priorityScore,status/);
+    assert.match(csvText, /Shelter Water Delivery/);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
