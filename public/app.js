@@ -10,8 +10,69 @@ function escapeHtml(text) {
     .replaceAll(">", "&gt;");
 }
 
+function renderTacticalMap({ incidents, responders, shelters }) {
+  const svg = document.getElementById("tactical-map");
+  if (!svg) return;
+  const pts = [
+    ...incidents.map((i) => i.location),
+    ...responders.map((r) => r.location),
+    ...shelters.map((s) => s.location),
+  ];
+  const lats = pts.map((p) => p.lat);
+  const lons = pts.map((p) => p.lon);
+  const minLat = Math.min(...lats) - 0.01;
+  const maxLat = Math.max(...lats) + 0.01;
+  const minLon = Math.min(...lons) - 0.01;
+  const maxLon = Math.max(...lons) + 0.01;
+
+  const project = (loc) => ({
+    x: 60 + ((loc.lon - minLon) / Math.max(0.001, maxLon - minLon)) * 680,
+    y: 240 - ((loc.lat - minLat) / Math.max(0.001, maxLat - minLat)) * 200,
+  });
+
+  const responderById = new Map(responders.map((r) => [r.id, r]));
+  const lines = incidents
+    .filter((i) => i.status === "DISPATCHED" && i.assignedResponderId && responderById.has(i.assignedResponderId))
+    .map((i) => {
+      const a = project(responderById.get(i.assignedResponderId).location);
+      const b = project(i.location);
+      return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/>`;
+    })
+    .join("");
+
+  const shelterDots = shelters
+    .map((s) => {
+      const p = project(s.location);
+      return `<rect x="${p.x - 6}" y="${p.y - 6}" width="12" height="12" rx="3" fill="#a78bfa"/><text x="${p.x + 10}" y="${p.y + 4}" fill="#cbd5e1" font-size="11">${escapeHtml(s.name)}</text>`;
+    })
+    .join("");
+
+  const responderDots = responders
+    .map((r) => {
+      const p = project(r.location);
+      return `<circle cx="${p.x}" cy="${p.y}" r="7" fill="${r.available ? "#34d399" : "#fbbf24"}"/><text x="${p.x + 10}" y="${p.y + 4}" fill="#94a3b8" font-size="11">${escapeHtml(r.name)}</text>`;
+    })
+    .join("");
+
+  const incidentDots = incidents
+    .filter((i) => i.status !== "RESOLVED")
+    .map((i) => {
+      const p = project(i.location);
+      const color = i.severity === "CRITICAL" ? "#f87171" : "#fbbf24";
+      return `<circle cx="${p.x}" cy="${p.y}" r="13" fill="${color}" fill-opacity="0.18"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="${color}"/><text x="${p.x + 10}" y="${p.y - 6}" fill="#f8fafc" font-size="11" font-weight="700">${escapeHtml(i.title)}</text>`;
+    })
+    .join("");
+
+  svg.innerHTML = `
+    <circle cx="400" cy="140" r="110" fill="none" stroke="#1e293b"/>
+    <circle cx="400" cy="140" r="60" fill="none" stroke="#1e293b" stroke-dasharray="4 4"/>
+    ${lines}${shelterDots}${responderDots}${incidentDots}
+  `;
+}
+
 function render(state) {
   const { metrics, incidents, responders, shelters, auditLog } = state;
+  renderTacticalMap(state);
 
   document.getElementById("metrics-grid").innerHTML = [
     ["Open Incidents", metrics.incidentsOpen],

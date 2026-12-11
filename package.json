@@ -1,6 +1,6 @@
 {
   "name": "aegis-community-dispatch",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Resilient open-source community emergency & mutual-aid dispatch platform with priority triage, Haversine responder routing, and live Command Center UI.",
   "type": "module",
   "main": "src/dispatchEngine.mjs",

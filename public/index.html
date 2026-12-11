@@ -9,14 +9,29 @@
 <body>
   <header class="topbar">
     <div>
-      <span class="eyebrow">OPEN-SOURCE CIVIC INFRASTRUCTURE</span>
+      <span class="eyebrow">OPEN-SOURCE CIVIC INFRASTRUCTURE · MISSION CONTROL</span>
       <h1>Aegis Community Dispatch</h1>
     </div>
-    <div id="health-pill" class="pill pill-ok">LIVE SYSTEM</div>
+    <div class="topbar-actions">
+      <a class="btn-secondary link-btn" href="/api/incidents/export.csv" download="aegis-incidents.csv">Export CSV</a>
+      <div id="health-pill" class="pill pill-ok">LIVE SYSTEM</div>
+    </div>
   </header>
 
   <main class="container">
     <section id="metrics-grid" class="metrics-grid" aria-label="Operational metrics"></section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Geospatial Tactical Dispatch Radar</h2>
+        <div class="legend">
+          <span class="pill pill-crit">Incident</span>
+          <span class="pill pill-ok">Responder</span>
+          <span class="pill pill-purple">Shelter</span>
+        </div>
+      </div>
+      <svg id="tactical-map" viewBox="0 0 800 280" class="radar-svg" role="img" aria-label="Geospatial responder and incident radar"></svg>
+    </section>
 
     <section class="layout-two">
       <div class="panel">

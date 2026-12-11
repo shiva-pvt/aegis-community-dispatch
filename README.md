@@ -11,14 +11,11 @@
 
 ## Architecture
 
-```mermaid
-flowchart TB
-  UI["Command Center UI (public/index.html + app.js)"] -->|REST JSON| API["Node.js HTTP Server (src/server.mjs)"]
-  API --> Engine["CommunityDispatchEngine (src/dispatchEngine.mjs)"]
-  Engine --> Geo["Haversine Geo Solver (src/geo.mjs)"]
-  Engine --> Queue["Priority Triage Queue (Severity + Affected Count)"]
-  Engine --> Audit["Immutable Audit Trail"]
-```
+<div align="center">
+  <img src="./assets/architecture-preview.svg" alt="Aegis Community Dispatch Architecture" width="100%"/>
+</div>
+
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md) and [`ADR-0001`](./docs/adr/0001-deterministic-triage-and-zero-dep-core.md) for design trade-offs.
 
 ## Key Capabilities
 
