@@ -92,6 +92,17 @@ test("HTTP server serves API state and dispatches incidents end-to-end", async (
     const csvText = await csvRes.text();
     assert.match(csvText, /^id,title,category,severity,priorityScore,status/);
     assert.match(csvText, /Shelter Water Delivery/);
+
+    const fetchedRes = await fetch(`${base}/api/incidents/${created.id}`);
+    assert.equal(fetchedRes.status, 200);
+    const fetched = await fetchedRes.json();
+    assert.equal(fetched.id, created.id);
+    assert.equal(fetched.title, "Shelter Water Delivery");
+
+    const missingRes = await fetch(`${base}/api/incidents/nonexistent-id`);
+    assert.equal(missingRes.status, 404);
+    const missing = await missingRes.json();
+    assert.equal(missing.error, "Incident not found");
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

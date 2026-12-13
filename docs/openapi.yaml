@@ -28,6 +28,20 @@ paths:
       responses:
         "201":
           description: Created incident with priority score
+  /api/incidents/{id}:
+    get:
+      summary: Retrieve a single incident by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Incident details
+        "404":
+          description: Incident not found
   /api/incidents/{id}/dispatch:
     post:
       summary: Match and dispatch nearest capable responder

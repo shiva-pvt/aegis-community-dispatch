@@ -49,6 +49,14 @@ export function createDispatchServer({ engine = new CommunityDispatchEngine({ se
         });
         return res.end(engine.exportIncidentsCsv());
       }
+      const incidentDetailMatch = pathname.match(/^\/api\/incidents\/([^/]+)$/);
+      if (req.method === "GET" && incidentDetailMatch) {
+        const incident = engine.incidents.get(decodeURIComponent(incidentDetailMatch[1]));
+        if (!incident) {
+          return sendJson(res, 404, { error: "Incident not found" });
+        }
+        return sendJson(res, 200, incident);
+      }
       if (req.method === "POST" && pathname === "/api/incidents") {
         const body = await readJsonBody(req);
         const incident = engine.createIncident(body);
