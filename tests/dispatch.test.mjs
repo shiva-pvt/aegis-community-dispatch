@@ -103,6 +103,12 @@ test("HTTP server serves API state and dispatches incidents end-to-end", async (
     assert.equal(missingRes.status, 404);
     const missing = await missingRes.json();
     assert.equal(missing.error, "Incident not found");
+
+    const busyRes = await fetch(`${base}/api/responders?available=false`);
+    assert.equal(busyRes.status, 200);
+    const busy = await busyRes.json();
+    assert.equal(busy.responders.length, 1);
+    assert.equal(busy.responders[0].available, false);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

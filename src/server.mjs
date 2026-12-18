@@ -42,6 +42,15 @@ export function createDispatchServer({ engine = new CommunityDispatchEngine({ se
       if (req.method === "GET" && pathname === "/api/metrics") {
         return sendJson(res, 200, engine.getMetrics());
       }
+      if (req.method === "GET" && pathname === "/api/responders") {
+        const availableParam = url.searchParams.get("available");
+        let responders = [...engine.responders.values()];
+        if (availableParam === "true" || availableParam === "false") {
+          const wantAvailable = availableParam === "true";
+          responders = responders.filter((r) => r.available === wantAvailable);
+        }
+        return sendJson(res, 200, { responders });
+      }
       if (req.method === "GET" && pathname === "/api/incidents/export.csv") {
         res.writeHead(200, {
           "Content-Type": "text/csv; charset=utf-8",
