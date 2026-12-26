@@ -49,3 +49,15 @@ export function haversineKm(a, b) {
   const c = 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
   return Number((EARTH_RADIUS_KM * c).toFixed(3));
 }
+
+/**
+ * Estimates travel ETA in whole minutes (minimum 1 minute for non-zero distance).
+ */
+export function estimateEtaMinutes(origin, destination, speedKmh = 35) {
+  if (!Number.isFinite(speedKmh) || speedKmh <= 0) {
+    throw new RangeError("speedKmh must be a positive finite number");
+  }
+  const km = haversineKm(origin, destination);
+  if (km === 0) return 0;
+  return Math.max(1, Math.ceil((km / speedKmh) * 60));
+}

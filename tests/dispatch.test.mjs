@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { haversineKm } from "../src/geo.mjs";
+import { estimateEtaMinutes, haversineKm } from "../src/geo.mjs";
 import { CommunityDispatchEngine } from "../src/dispatchEngine.mjs";
 import { createDispatchServer } from "../src/server.mjs";
 
@@ -8,6 +8,8 @@ test("haversineKm computes accurate non-zero distance and validates bounds", () 
   const d = haversineKm({ lat: 17.385, lon: 78.4867 }, { lat: 17.435, lon: 78.445 });
   assert.ok(d > 6.5 && d < 7.5, `Expected ~7.1km, got ${d}`);
   assert.throws(() => haversineKm({ lat: 95, lon: 0 }, { lat: 0, lon: 0 }), RangeError);
+  assert.equal(estimateEtaMinutes({ lat: 17.385, lon: 78.4867 }, { lat: 17.385, lon: 78.4867 }), 0);
+  assert.ok(estimateEtaMinutes({ lat: 17.385, lon: 78.4867 }, { lat: 17.435, lon: 78.445 }, 35) >= 10);
 });
 
 test("CommunityDispatchEngine prioritizes CRITICAL incidents and matches nearest capable responder", () => {
